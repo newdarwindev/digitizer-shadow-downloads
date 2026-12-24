@@ -6,6 +6,7 @@ import json
 import os
 import re
 import shutil
+import ssl
 import subprocess
 import sys
 from string import Template
@@ -44,9 +45,13 @@ def publish():
     digest=sha256(apk.read_bytes()).hexdigest()
     check(sums.read_text().strip()==f"{digest}  {apk.name}","APK checksum mismatch")
     tools=Path(os.environ["ANDROID_HOME"])/"build-tools"
-    signer=sorted(tools.glob("*/apksigner"))[-1]
-    report=subprocess.check_output([signer,"verify","--print-certs",apk],text=True)
-    check(f"Signer #1 certificate SHA-256 digest: {SIGNER}" in report,"Signer mismatch")
+    signer=tools/"35.0.0"/"apksigner"
+    if not signer.is_file():signer=sorted(tools.glob("*/apksigner"))[-1]
+    report=subprocess.check_output([signer,"verify","--print-certs-pem",apk],text=True)
+    certs=re.findall("-----BEGIN CERTIFICATE-----.*?-----END CERTIFICATE-----",report,re.S)
+    digests=[sha256(ssl.PEM_cert_to_DER_cert(pem)).hexdigest() for pem in certs]
+    print("Verified certificate digests",digests)
+    check(digests==[SIGNER],"Signer mismatch")
     def releases():
         entries=json.loads(subprocess.check_output(["gh","api","repos/"+REPO+"/releases?per_page=100"]))
         return [x for x in entries if not x["draft"] and not x["prerelease"]]
