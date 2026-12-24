@@ -30,7 +30,9 @@ def render(history,digest,size):
             if line.startswith("- "):body.append("<li>"+escape(line[2:])+"</li>")
         check(body,"Expected release bullets")
         items.append(f'<article><div><a href="{url}">{tag}</a><time>{escape(date)}</time></div><ul>{"".join(body)}</ul></article>')
+    arrows=tuple(map(int,history[0]["tag_name"][1:].split(".")))>=(3,2,0)
     return Template(Path("template.html").read_text()).substitute(
+        style="arrows" if arrows else "numbers",instruction="tap the magenta arrow or its caption" if arrows else "try a numbered copy",
         tag=history[0]["tag_name"],size=f"{size/1024:.0f} KB",digest=digest,history="".join(items),signer=SIGNER)
 
 def publish():
