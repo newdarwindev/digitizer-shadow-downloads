@@ -1,0 +1,2 @@
+- Keep arrows steady while the phone finishes analyzing a newly opened screen. A small adjustment now keeps the same touch target active.
+- Preserve the magenta damage shade, compact 48 dp arrows, and tiny side captions. The placement model still moves a control when an obstacle blocks its old position.
