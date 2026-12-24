@@ -1,0 +1,4 @@
+- Small translucent magenta arrows now point to the original controls. Tap anywhere on the arrow or its caption. Hold it to read the full name.
+- The side caption uses 10 dp text. The touch area stays 48 dp tall, even in narrow gaps. Unlabelled game controls retain a miniature preview.
+- The damaged area now glows magenta. It uses a stronger tint over dark content when the phone can measure the window’s brightness.
+- The updated on-device placement model fits smaller controls into open spaces. Connector lines route around nearby buttons and never intercept touches.
