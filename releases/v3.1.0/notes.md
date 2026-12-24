@@ -1,0 +1,5 @@
+- Reach buttons in other apps with numbered copies on the working part of your screen. Adjust the background opacity to 50%, 65%, or 80%.
+- Set the damaged edge or paint a custom map. The touch guard follows the phone when you rotate it.
+- A small on-device model ranks available positions. Copies move around detected controls and labels. More opens a list when space is tight.
+- Android 14 and later can recognize some drawn buttons in games and WebViews. The app checks the image again before tapping. For unsupported controls, choose Reach and then Aim.
+- Verified with 19 independent sample screens under three damage maps, including browser pages, games, and dialog boxes. The Android 14 emulator also checks the real Display settings.
